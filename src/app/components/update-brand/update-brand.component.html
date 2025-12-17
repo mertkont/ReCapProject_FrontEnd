@@ -1,4 +1,38 @@
-<form class="form-group" [formGroup]="brand" (ngSubmit)="UpdataData()">
-    <input type="text" id="brandName" name="brandName"  class="form-control" formControlName="brandName">
-    <button type="submit">Güncelle</button>
-</form>
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-6 mx-auto">
+            <div class="modern-card fade-in">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <div style="font-size: 3rem;" class="mb-3">✏️</div>
+                    <h2 class="gradient-text mb-2">Marka Güncelle</h2>
+                    <p class="text-muted">Marka bilgilerini düzenleyin</p>
+                </div>
+
+                <!-- Form -->
+                <form class="form-group" [formGroup]="brand" (ngSubmit)="UpdataData()">
+                    <div class="mb-4">
+                        <label for="brandName" class="form-label">
+                            🚙 Marka Adı
+                        </label>
+                        <input type="text" id="brandName" name="brandName"
+                               class="form-control form-control-lg"
+                               formControlName="brandName"
+                               placeholder="Marka Adı"/>
+                        <small class="text-muted">Yeni marka ismini girin</small>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            ✅ Güncelle
+                        </button>
+                        <button type="button" routerLink="/cars" class="btn btn-outline-secondary">
+                            ← Geri Dön
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

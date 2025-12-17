@@ -1,4 +1,76 @@
-<ul class="nav-item" *ngFor="let cartItem of cartItems">
-    <span class="badge text-bg-secondary">{{cartItem.quantity}}</span>{{cartItem.car.description}}
-</ul>
-<button type="button" class="btn btn-warning" routerLink="/payment">Öde</button>
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="modern-card fade-in">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <div>
+                        <h2 class="gradient-text mb-1">🛒 Sepetim</h2>
+                        <p class="text-muted mb-0">Kiralayacağınız araçlar</p>
+                    </div>
+                    <span class="badge bg-primary" style="font-size: 1.2rem; padding: 10px 20px;">
+                        {{cartItems.length}} Araç
+                    </span>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="mb-4" *ngIf="cartItems.length > 0">
+                    <div class="modern-card mb-3 hover-lift" *ngFor="let cartItem of cartItems"
+                         style="border: 2px solid #e5e7eb;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="badge bg-success" style="font-size: 1.5rem; padding: 15px;">
+                                    {{cartItem.quantity}}x
+                                </span>
+                                <div>
+                                    <h5 class="mb-1">🚗 {{cartItem.car.description}}</h5>
+                                    <p class="text-muted mb-0 small">Kiralık araç</p>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-danger btn-sm">
+                                🗑️ Kaldır
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty Cart Message -->
+                <div *ngIf="cartItems.length === 0" class="text-center py-5">
+                    <div style="font-size: 5rem;" class="mb-3">🛒</div>
+                    <h4 class="text-muted mb-2">Sepetiniz Boş</h4>
+                    <p class="text-muted mb-4">Henüz sepetinize araç eklemediniz.</p>
+                    <button routerLink="/cars" class="btn btn-primary">
+                        🚗 Araçları İncele
+                    </button>
+                </div>
+
+                <!-- Summary & Checkout -->
+                <div *ngIf="cartItems.length > 0" class="border-top pt-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded">
+                                <small class="text-muted d-block">Toplam Araç</small>
+                                <h4 class="mb-0">{{cartItems.length}} Adet</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 rounded" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                                <small class="text-success d-block fw-semibold">Durum</small>
+                                <h4 class="mb-0 text-success">✅ Hazır</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-warning btn-lg" routerLink="/payment">
+                            💳 Ödemeye Geç
+                        </button>
+                        <button routerLink="/cars" class="btn btn-outline-primary">
+                            ← Alışverişe Devam Et
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

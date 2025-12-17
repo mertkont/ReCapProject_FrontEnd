@@ -1,49 +1,100 @@
-<div class="content">
-    <div class="col-md-12">
-        <div class="card">
-            <div class="card-header"><h5 class="title">Ürün ekle</h5></div>
-            <div class="card-body">
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="modern-card fade-in">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <div style="font-size: 3rem;" class="mb-3">🚗</div>
+                    <h2 class="gradient-text mb-2">Yeni Araç Ekle</h2>
+                    <p class="text-muted">Filonuza yeni araç ekleyin</p>
+                </div>
+
+                <!-- Form -->
                 <form [formGroup]="carAddForm">
-                    <div class="mb-3">
-                        <label for="productName">Id</label>
-                        <div class="form-group">
-                            <input type="number" id="id" formControlName="id" class="form-control" placeholder="id"/>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="id" class="form-label">
+                                🆔 Araç ID
+                            </label>
+                            <input type="number" id="id" formControlName="id"
+                                   class="form-control form-control-lg"
+                                   placeholder="Örn: 1001"/>
+                            <small class="text-muted">Benzersiz araç numarası</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="modelYear" class="form-label">
+                                📅 Model Yılı
+                            </label>
+                            <input type="number" id="modelYear" formControlName="modelYear"
+                                   class="form-control form-control-lg"
+                                   placeholder="Örn: 2024"/>
+                            <small class="text-muted">Aracın model yılı</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="brandId" class="form-label">
+                                🚙 Marka ID
+                            </label>
+                            <input type="number" id="brandId" formControlName="brandId"
+                                   class="form-control form-control-lg"
+                                   placeholder="Örn: 1"/>
+                            <small class="text-muted">Marka listesinden ID seçin</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="colorId" class="form-label">
+                                🎨 Renk ID
+                            </label>
+                            <input type="number" id="colorId" formControlName="colorId"
+                                   class="form-control form-control-lg"
+                                   placeholder="Örn: 3"/>
+                            <small class="text-muted">Renk listesinden ID seçin</small>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="dailyPrice" class="form-label">
+                                💰 Günlük Fiyat (₺)
+                            </label>
+                            <input type="number" id="dailyPrice" formControlName="dailyPrice"
+                                   class="form-control form-control-lg"
+                                   placeholder="Örn: 500"/>
+                            <small class="text-muted">Günlük kiralama fiyatı (TL)</small>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="description" class="form-label">
+                                📝 Açıklama
+                            </label>
+                            <textarea id="description" formControlName="description"
+                                      class="form-control form-control-lg"
+                                      rows="3"
+                                      placeholder="Örn: Mercedes C200 - Otomatik Vites, Dizel"></textarea>
+                            <small class="text-muted">Aracın detaylı açıklaması</small>
                         </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="categoryId">Marka Id</label>
-                        <div class="form-group">
-                            <input type="number" id="brandId" formControlName="brandId" class="form-control" placeholder="Marka Id"/>
+
+                    <!-- Info Box -->
+                    <div class="alert alert-info mt-4">
+                        <div class="d-flex align-items-center">
+                            <span style="font-size: 2rem;" class="me-3">💡</span>
+                            <div>
+                                <strong>Bilgi:</strong>
+                                <p class="mb-0 small">Marka ve Renk ID'lerini ilgili yönetim sayfalarından öğrenebilirsiniz.</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="categoryId">Renk Id</label>
-                        <div class="form-group">
-                            <input type="number" id="colorId" formControlName="colorId" class="form-control" placeholder="Renk Id"/>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="categoryId">Model Yılı</label>
-                        <div class="form-group">
-                            <input type="number" id="modelYear" formControlName="modelYear" class="form-control" placeholder="Model Yılı"/>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="categoryId">Günlük Fiyat</label>
-                        <div class="form-group">
-                            <input type="number" id="dailyPrice" formControlName="dailyPrice" class="form-control" placeholder="Günlük Fiyat"/>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="categoryId">Açıklama</label>
-                        <div class="form-group">
-                            <input type="text" id="description" formControlName="description" class="form-control" placeholder="Açıklama"/>
-                        </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="button" class="btn btn-success btn-lg" (click)="add()">
+                            ✅ Aracı Ekle
+                        </button>
+                        <button type="button" routerLink="/cars" class="btn btn-outline-secondary">
+                            ← Araç Listesine Dön
+                        </button>
                     </div>
                 </form>
-            </div>
-            <div class="card-foter">
-                <button class="btn btn-fill btn-primary" (click)="add()">Ekle</button>
             </div>
         </div>
     </div>

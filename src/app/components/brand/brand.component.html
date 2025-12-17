@@ -1,38 +1,90 @@
-<div class="mb-3">
-  <label for="filterText" class="form-label">Ürün bul</label>
-  <input type="text" [(ngModel)]="filterText" class="form-control" id="filterText" placeholder="ürün...">
+<div class="container-fluid py-4">
+  <!-- Search Section -->
+  <div class="modern-card mb-4 fade-in">
+    <h4 class="gradient-text mb-3">🚙 Markalar</h4>
+    <div class="input-group">
+      <span class="input-group-text bg-primary text-white border-0">🔍</span>
+      <input type="text" [(ngModel)]="filterText" class="form-control border-0"
+             id="filterText" placeholder="Marka ara...">
+    </div>
+    <div *ngIf="filterText.length>2" class="alert alert-info mt-3 mb-0">
+      <strong>"{{filterText}}"</strong> aranıyor...
+    </div>
+  </div>
+
+  <!-- Brand Filter List -->
+  <div class="modern-card mb-4 slide-in">
+    <h5 class="mb-3">📋 Filtrele</h5>
+    <ul class="list-group">
+      <li [class]="getAllBrandClass()" routerLink="/cars"
+          style="cursor: pointer; font-weight: 600;">
+        🏠 Tüm Araçlar
+      </li>
+      <li (click)="setCurrentBrand(brand)"
+          routerLink="/cars/brands/{{brand.brandId}}"
+          *ngFor="let brand of brands | filterPipeBrand : filterText"
+          [class]="getCurrentBrandClass(brand)"
+          style="cursor: pointer;">
+        🚗 {{brand.brandName}}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Selected Brand Display -->
+  <div *ngIf="currentBrand" class="alert alert-success fade-in">
+    <strong>✅ Seçili Marka:</strong> {{currentBrand.brandName}}
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="dataLoaded==false" class="loading-container">
+    <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+      <span class="visually-hidden">Yükleniyor...</span>
+    </div>
+  </div>
+
+  <!-- Brand Management Table -->
+  <div *ngIf="dataLoaded==true" class="modern-card fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="gradient-text mb-0">🛠️ Marka Yönetimi</h4>
+      <button routerLink="/brand-add" type="button" class="btn btn-success">
+        ➕ Yeni Marka Ekle
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th style="width: 100px;">ID</th>
+            <th>Marka Adı</th>
+            <th style="width: 250px;" class="text-end">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let brand of brands">
+            <td>
+              <span class="badge bg-secondary">{{brand.brandId}}</span>
+            </td>
+            <td>
+              <strong>🚙 {{brand.brandName}}</strong>
+            </td>
+            <td class="text-end">
+              <div class="btn-group" role="group">
+                <button routerLink="/brands/update/{{brand.brandId}}"
+                        type="button"
+                        class="btn btn-primary btn-sm">
+                  ✏️ Güncelle
+                </button>
+                <button routerLink="/cars/brands/{{brand.brandId}}"
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm">
+                  👁️ Araçları Gör
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
-<div *ngIf ="filterText.length>2" class="alert alert-warning">
-  {{filterText}} aradınız.
-</div>
-
-<ul class="list-group">
-  <li [class]="getAllBrandClass()" routerLink="/cars">Tüm ürünler</li>
-  <!--burdaki  [] kodu ile metot çağırma işlemi yapabiliyoruz.-->
-  <li (click)="setCurrentBrand(brand)"
-  routerLink="/cars/brands/{{brand.brandId}}"
-  *ngFor="let brand of brands | filterPipeBrand : filterText" [class]="getCurrentBrandClass(brand)">{{brand.brandName}}
-  </li>
-</ul>
-
-<h5 *ngIf="currentBrand">{{currentBrand.brandName}} seçtiniz</h5>
-
-<div *ngIf="dataLoaded==false" class="spinner-border text-danger" role="status"> <!--dataLoaded, yine diğer sayfadan geliyor-->
-  <span class="visually-hidden">Loading...</span>
-</div>  
-<table *ngIf="dataLoaded==true" class="table">
-  <thead>
-      <tr>
-          <th>Marka id</th>
-          <th>Marka adı</th>
-          <th></th>
-          <th></th>
-      </tr>
-  </thead>
-  <tr *ngFor="let brand of brands">
-      <td>{{brand.brandId}}</td>
-      <td>{{brand.brandName}}</td>
-      <button routerLink="/brand-add" type="button" class="btn btn-info">Yeni Ekle</button>
-      <button routerLink="/brands/update/{{brand.brandId}}" type="button" class="btn btn-info">Güncelle</button>
-  </tr>
-</table>
