@@ -1,27 +1,137 @@
-<div *ngIf="dataLoaded==false"
-  class="spinner-border text-primary"
-  role="status"
->
-  <span class="visually-hidden">Loading...</span>
-</div>
+<div class="container-fluid py-4">
+  <!-- Loading Spinner -->
+  <div *ngIf="dataLoaded==false" class="loading-container">
+    <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+      <span class="visually-hidden">Yükleniyor...</span>
+    </div>
+  </div>
 
-<table *ngIf="dataLoaded != false" class="table">
-  <thead>
-    <tr>
-      <td>Id</td>
-      <td>Marka</td>
-      <td>Renk</td>
-      <td>Açıklama</td>
-    </tr>
-  </thead>
-  <tr
-    *ngFor="let car of cars"
-  >
-    <td>{{ car.id }}</td>
-    <td>{{ car.brandId }}</td>
-    <td>{{ car.colorId }}</td>
-    <td>{{ car.description }}</td>
-        <td><img src="{{imageUrl}}{{car.id}}" alt="{{car.description}}"></td>
-  </tr>
- 
-</table>
+  <!-- Car Details -->
+  <div *ngIf="dataLoaded != false" class="fade-in">
+    <div *ngFor="let car of cars">
+      <div class="row g-4">
+        <!-- Car Image Section -->
+        <div class="col-lg-7">
+          <div class="modern-card h-100">
+            <div class="position-relative">
+              <img src="{{imageUrl}}{{car.id}}"
+                   alt="{{car.description}}"
+                   class="w-100 rounded"
+                   style="max-height: 500px; object-fit: cover;">
+              <span class="position-absolute top-0 end-0 m-3 badge bg-primary" style="font-size: 1rem;">
+                ID: {{car.id}}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car Information Section -->
+        <div class="col-lg-5">
+          <div class="modern-card h-100">
+            <div class="mb-4">
+              <h1 class="gradient-text mb-2">{{car.description}}</h1>
+              <p class="text-muted mb-0">Premium Araç Kiralama</p>
+            </div>
+
+            <!-- Car Specifications -->
+            <div class="row g-3 mb-4">
+              <div class="col-6">
+                <div class="p-3 rounded" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
+                  <div class="d-flex align-items-center">
+                    <span style="font-size: 2rem; margin-right: 10px;">🚙</span>
+                    <div>
+                      <small class="text-primary d-block">Marka</small>
+                      <strong class="text-primary">ID: {{car.brandId}}</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="p-3 rounded" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                  <div class="d-flex align-items-center">
+                    <span style="font-size: 2rem; margin-right: 10px;">🎨</span>
+                    <div>
+                      <small class="text-warning d-block">Renk</small>
+                      <strong class="text-warning">ID: {{car.colorId}}</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="alert alert-info mb-4">
+              <h6 class="fw-bold mb-2">📝 Açıklama</h6>
+              <p class="mb-0">{{car.description}}</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2">
+              <button routerLink="/cars" class="btn btn-primary btn-lg">
+                🔙 Araç Listesine Dön
+              </button>
+              <button class="btn btn-success btn-lg">
+                🎯 Hemen Kirala
+              </button>
+              <button routerLink="/cars/update/{{car.id}}" class="btn btn-outline-secondary">
+                ✏️ Düzenle
+              </button>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="mt-4 pt-4 border-top">
+              <h6 class="fw-bold mb-3">ℹ️ Ek Bilgiler</h6>
+              <ul class="list-unstyled">
+                <li class="mb-2">
+                  <span class="badge bg-secondary me-2">ID</span>
+                  <strong>{{car.id}}</strong>
+                </li>
+                <li class="mb-2">
+                  <span class="badge bg-info me-2">Marka ID</span>
+                  <strong>{{car.brandId}}</strong>
+                </li>
+                <li class="mb-2">
+                  <span class="badge bg-warning me-2">Renk ID</span>
+                  <strong>{{car.colorId}}</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="modern-card">
+            <h4 class="gradient-text mb-4">✨ Özellikler</h4>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="p-3 bg-light rounded text-center">
+                  <div style="font-size: 2.5rem;" class="mb-2">🛡️</div>
+                  <h6 class="fw-bold">Tam Güvence</h6>
+                  <p class="text-muted mb-0 small">Kapsamlı sigorta paketi</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 bg-light rounded text-center">
+                  <div style="font-size: 2.5rem;" class="mb-2">⚡</div>
+                  <h6 class="fw-bold">Hızlı Teslimat</h6>
+                  <p class="text-muted mb-0 small">İstediğiniz yere teslim</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 bg-light rounded text-center">
+                  <div style="font-size: 2.5rem;" class="mb-2">💎</div>
+                  <h6 class="fw-bold">Premium Hizmet</h6>
+                  <p class="text-muted mb-0 small">7/24 müşteri desteği</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

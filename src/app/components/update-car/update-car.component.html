@@ -1,8 +1,85 @@
-<form class="form-group" [formGroup]="car" (ngSubmit)="UpdataData()">
-    <input type="number" id="brandId" name="brandId"  class="form-control" formControlName="brandId">
-    <input type="number" id="colorId" name="colorId"  class="form-control" formControlName="colorId">
-    <input type="number" id="modelYear" name="modelYear"  class="form-control" formControlName="modelYear">
-    <input type="number" id="dailyPrice" name="dailyPrice"  class="form-control" formControlName="dailyPrice">
-    <input type="text" id="description" name="description"  class="form-control" formControlName="description">
-    <button type="submit">Güncelle</button>
-</form>
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="modern-card fade-in">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <div style="font-size: 3rem;" class="mb-3">✏️</div>
+                    <h2 class="gradient-text mb-2">Araç Güncelle</h2>
+                    <p class="text-muted">Araç bilgilerini düzenleyin</p>
+                </div>
+
+                <!-- Form -->
+                <form class="form-group" [formGroup]="car" (ngSubmit)="UpdataData()">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="brandId" class="form-label">
+                                🚙 Marka ID
+                            </label>
+                            <input type="number" id="brandId" name="brandId"
+                                   class="form-control form-control-lg"
+                                   formControlName="brandId"
+                                   placeholder="Marka ID"/>
+                            <small class="text-muted">Marka listesinden ID seçin</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="colorId" class="form-label">
+                                🎨 Renk ID
+                            </label>
+                            <input type="number" id="colorId" name="colorId"
+                                   class="form-control form-control-lg"
+                                   formControlName="colorId"
+                                   placeholder="Renk ID"/>
+                            <small class="text-muted">Renk listesinden ID seçin</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="modelYear" class="form-label">
+                                📅 Model Yılı
+                            </label>
+                            <input type="number" id="modelYear" name="modelYear"
+                                   class="form-control form-control-lg"
+                                   formControlName="modelYear"
+                                   placeholder="Model Yılı"/>
+                            <small class="text-muted">Aracın model yılı</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="dailyPrice" class="form-label">
+                                💰 Günlük Fiyat (₺)
+                            </label>
+                            <input type="number" id="dailyPrice" name="dailyPrice"
+                                   class="form-control form-control-lg"
+                                   formControlName="dailyPrice"
+                                   placeholder="Günlük Fiyat"/>
+                            <small class="text-muted">Günlük kiralama fiyatı</small>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="description" class="form-label">
+                                📝 Açıklama
+                            </label>
+                            <textarea id="description" name="description"
+                                      class="form-control form-control-lg"
+                                      formControlName="description"
+                                      rows="3"
+                                      placeholder="Açıklama"></textarea>
+                            <small class="text-muted">Aracın detaylı açıklaması</small>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            ✅ Güncelle
+                        </button>
+                        <button type="button" routerLink="/cars" class="btn btn-outline-secondary">
+                            ← Geri Dön
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

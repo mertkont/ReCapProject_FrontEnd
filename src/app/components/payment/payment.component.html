@@ -1,36 +1,135 @@
-<div class="content">
-    <div class="col-md-12">
-        <div class="card">
-            <div class="card-header"><h5 class="title">Ödeme</h5></div>
-            <p class="text-start"></p>
-            <div class="card-body">
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-6 mx-auto">
+            <div class="modern-card fade-in">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <div style="font-size: 3rem;" class="mb-3">💳</div>
+                    <h2 class="gradient-text mb-2">Ödeme Bilgileri</h2>
+                    <p class="text-muted">Güvenli ödeme işlemi için kart bilgilerinizi girin</p>
+                </div>
+
+                <!-- Payment Form -->
                 <form>
-                    <input formControlName="cardname" id="cardname" class="form-control" type="text" placeholder="Kart üzerindeki isim" aria-label="Kart üzerindeki isim">
-                    <input formControlName="cardnumber" id="cardnumber" class="form-control" type="number" placeholder="1234-1234-1234-1234" aria-label="1234-1234-1234-1234">
-                    <input formControlName="cvv" id="cvv" class="form-control" type="number" placeholder="***" aria-label="***">
-                </form>
-            </div>
-            <div class="card-foter">
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    Öde
-                  </button>
-                  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog">
-                      <div class="modal-content">
-                        <div class="modal-header">
-                          <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
-                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                          Kartı kaydetmek ister misiniz?
-                        </div>
-                        <div class="modal-footer">
-                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hayır</button>
-                          <button type="button" class="btn btn-primary" *ngFor="let card of cards" (click)="addTo(card)">Evet</button>
-                        </div>
-                      </div>
+                    <div class="mb-4">
+                        <label for="cardname" class="form-label">
+                            👤 Kart Üzerindeki İsim
+                        </label>
+                        <input formControlName="cardname"
+                               id="cardname"
+                               class="form-control form-control-lg"
+                               type="text"
+                               placeholder="AD SOYAD"
+                               aria-label="Kart üzerindeki isim">
+                        <small class="text-muted">Kartınızda yazan ismi girin</small>
                     </div>
-                  </div>                  
+
+                    <div class="mb-4">
+                        <label for="cardnumber" class="form-label">
+                            💳 Kart Numarası
+                        </label>
+                        <input formControlName="cardnumber"
+                               id="cardnumber"
+                               class="form-control form-control-lg"
+                               type="text"
+                               placeholder="1234 5678 9012 3456"
+                               aria-label="Kart numarası"
+                               maxlength="19">
+                        <small class="text-muted">16 haneli kart numaranız</small>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="expiry" class="form-label">
+                                📅 Son Kullanma
+                            </label>
+                            <input type="text"
+                                   class="form-control form-control-lg"
+                                   id="expiry"
+                                   placeholder="MM/YY">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cvv" class="form-label">
+                                🔒 CVV
+                            </label>
+                            <input formControlName="cvv"
+                                   id="cvv"
+                                   class="form-control form-control-lg"
+                                   type="password"
+                                   placeholder="***"
+                                   maxlength="3"
+                                   aria-label="CVV">
+                        </div>
+                    </div>
+
+                    <!-- Security Info -->
+                    <div class="alert alert-info mb-4">
+                        <div class="d-flex align-items-center">
+                            <span style="font-size: 2rem;" class="me-3">🛡️</span>
+                            <div>
+                                <strong>Güvenli Ödeme</strong>
+                                <p class="mb-0 small">Tüm işlemleriniz SSL ile şifrelenir</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Button -->
+                    <div class="d-grid gap-2">
+                        <button type="button"
+                                class="btn btn-success btn-lg"
+                                data-bs-toggle="modal"
+                                data-bs-target="#exampleModal">
+                            ✅ Ödemeyi Tamamla
+                        </button>
+                        <button routerLink="/cart" class="btn btn-outline-secondary">
+                            ← Sepete Dön
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Accepted Cards -->
+                <div class="text-center mt-4 pt-4 border-top">
+                    <p class="text-muted small mb-2">Kabul Edilen Kartlar</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <span class="badge bg-light text-dark">💳 Visa</span>
+                        <span class="badge bg-light text-dark">💳 Mastercard</span>
+                        <span class="badge bg-light text-dark">💳 Amex</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Card Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 1rem; border: none; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);">
+                <div class="modal-header border-0">
+                    <h1 class="modal-title fs-5 gradient-text" id="exampleModalLabel">
+                        💾 Kartı Kaydet
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <div style="font-size: 3rem;">💳</div>
+                    </div>
+                    <p class="text-center mb-0">
+                        Kartınızı bir sonraki ödemelerinizde kullanmak üzere kaydetmek ister misiniz?
+                    </p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        ❌ Hayır
+                    </button>
+                    <button type="button"
+                            class="btn btn-success"
+                            *ngFor="let card of cards"
+                            (click)="addTo(card)"
+                            data-bs-dismiss="modal">
+                        ✅ Evet, Kaydet
+                    </button>
+                </div>
             </div>
         </div>
     </div>

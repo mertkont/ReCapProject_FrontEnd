@@ -1,32 +1,57 @@
-<nav class="navbar navbar-expand-lg bg-light">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="#">Navbar</a>
+<nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-bold" routerLink="/cars" style="cursor: pointer;">
+        🚗 LuxuryRent
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#">Home</a>
+            <a class="nav-link" routerLink="/cars" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+              🏠 Ana Sayfa
+            </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">Link</a>
+            <a class="nav-link" routerLink="/cars" routerLinkActive="active">
+              🚙 Araçlar
+            </a>
           </li>
           <app-cart-summary></app-cart-summary>
           <app-payment-summary></app-payment-summary>
-          <li class="nav-item">
-            <a class="nav-link disabled">Devre Dışı</a>
-          </li>
         </ul>
-        <p class="text-start">Your findex is: {{findex}}..</p>
-        <p class="text-start" *ngIf="tokenn()==true">..Hoşgeldiniz!</p>
-        <button type="button" class="btn btn-success" routerLink="/user" *ngIf="tokenn()==true">Profil</button>
-        <button type="button" class="btn btn-danger" routerLink="/register" *ngIf="tokenn()==false">Register</button>
-        <button type="button" class="btn btn-success" routerLink="/login" *ngIf="tokenn()==false">Login</button>
-        <form class="d-flex" role="search">
-          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-          <button class="btn btn-outline-success" type="submit">Search</button>
-        </form>
+
+        <div class="d-flex align-items-center gap-3">
+          <!-- Findex Display -->
+          <div class="badge bg-primary text-white px-3 py-2" style="font-size: 0.9rem;">
+            📊 Findex: {{findex}}
+          </div>
+
+          <!-- Welcome Message -->
+          <span class="text-dark fw-semibold" *ngIf="tokenn()==true">
+            👋 Hoşgeldiniz!
+          </span>
+
+          <!-- Action Buttons -->
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-success" routerLink="/user" *ngIf="tokenn()==true">
+              👤 Profil
+            </button>
+            <button type="button" class="btn btn-outline-primary" routerLink="/register" *ngIf="tokenn()==false">
+              📝 Kayıt Ol
+            </button>
+            <button type="button" class="btn btn-primary" routerLink="/login" *ngIf="tokenn()==false">
+              🔐 Giriş Yap
+            </button>
+          </div>
+
+          <!-- Search Form (Optional - you can remove if not used) -->
+          <!-- <form class="d-flex ms-2" role="search">
+            <input class="form-control me-2" type="search" placeholder="Ara..." aria-label="Search" style="min-width: 200px;">
+            <button class="btn btn-outline-primary" type="submit">🔍</button>
+          </form> -->
+        </div>
       </div>
     </div>
   </nav>

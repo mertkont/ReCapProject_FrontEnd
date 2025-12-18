@@ -1,56 +1,149 @@
-<div class="mb-3">
-    <label for="filterText" class="form-label">Ürün bul</label>
-    <input type="text" [(ngModel)]="filterText" class="form-control" id="filterText" placeholder="ürün...">
-</div>
-<div *ngIf ="filterText.length>2" class="alert alert-warning">
-    {{filterText}} aradınız.
-</div>
-
-<div *ngIf="dataLoaded==false" class="spinner-border text-danger" role="status"> <!--dataLoaded, yine diğer sayfadan geliyor-->
-    <span class="visually-hidden">Loading...</span>
-</div>  
-<table *ngIf="dataLoaded==true" class="table">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Marka adı</th>
-            <th>Renk adı</th>
-            <th>Model yılı</th>
-            <th>Günlük fiyat</th>
-            <th>KDV'li fiyat</th>
-            <th>Açıklama</th>
-            <th>Findex</th>
-            <th>Min findex</th>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let car of cars  | filterPipe : filterText">
-          <td (click)="setCurrentCar(car)" routerLink="/cars/cardetails/{{car.id}}">{{car.id}}</td>
-          <td (click)="setCurrentCar(car)" routerLink="/cars/cardetails/{{car.id}}">{{car.brandName}}</td>
-          <td>{{car.colorName}}</td>
-          <td>{{car.modelYear}}</td>
-          <td>{{car.dailyPrice}}</td>
-          <td>{{car.dailyPrice | vatAdded:18 | currency}}</td>
-          <td>{{car.description}}</td>
-          <td>{{findex}}</td>
-          <td>200</td>
-          <td><button (click)="addToCart(car)" type="button" class="btn btn-success btn-xs" *ngIf="findex > 200">Kirala</button></td>
-          <td>
-            <div class="btn-group">
-              <button type="button" class="btn btn-danger dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Bilgiler</button>
-                <ul class="dropdown-menu">
-                  <li><a (click)="getCarsByBrandId(car.brandId)" class="dropdown-item">{{car.brandName}}</a></li>
-                  <li><a (click)="getCarsByColorId(car.colorId)" routerLink="/cars/colors/{{car.colorId}}" class="dropdown-item">{{car.colorName}}</a></li>
-                </ul>
+<div class="container-fluid py-4">
+    <!-- Search Section -->
+    <div class="row mb-4">
+        <div class="col-md-8 mx-auto">
+            <div class="modern-card fade-in">
+                <h4 class="gradient-text mb-3">🔍 Araç Ara</h4>
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-primary text-white border-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                        </svg>
+                    </span>
+                    <input type="text" [(ngModel)]="filterText" class="form-control border-0"
+                           id="filterText" placeholder="Marka, model veya açıklama ile arayın...">
+                </div>
+                <div *ngIf="filterText.length>2" class="alert alert-info mt-3 mb-0">
+                    <strong>"{{filterText}}"</strong> için arama yapılıyor...
+                </div>
             </div>
-          </td>
-          <button routerLink="/car-add" type="button" class="btn btn-info">Yeni Ekle</button>
-          <button routerLink="/cars/update/{{car.id}}" type="button" class="btn btn-info">Güncelle</button>
-      </tr>
-    </tbody>
-</table>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="dataLoaded==false" class="loading-container">
+        <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+            <span class="visually-hidden">Yükleniyor...</span>
+        </div>
+    </div>
+
+    <!-- Admin Actions -->
+    <div *ngIf="dataLoaded==true" class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="gradient-text mb-0">🚗 Lüks Araç Filosu</h2>
+                <button routerLink="/car-add" type="button" class="btn btn-success btn-lg">
+                    ➕ Yeni Araç Ekle
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cars Grid -->
+    <div *ngIf="dataLoaded==true" class="row g-4">
+        <div class="col-lg-6 col-xl-4" *ngFor="let car of cars | filterPipe : filterText">
+            <div class="modern-card h-100 hover-lift fade-in" style="cursor: pointer;">
+                <!-- Car Header -->
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div (click)="setCurrentCar(car)" routerLink="/cars/cardetails/{{car.id}}">
+                        <h5 class="mb-1 text-primary fw-bold">{{car.brandName}}</h5>
+                        <p class="text-muted mb-0">{{car.description}}</p>
+                    </div>
+                    <span class="badge bg-secondary">ID: {{car.id}}</span>
+                </div>
+
+                <!-- Car Details -->
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-muted d-block">🎨 Renk</small>
+                            <strong>{{car.colorName}}</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-muted d-block">📅 Model Yılı</small>
+                            <strong>{{car.modelYear}}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing -->
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <div class="p-3 rounded" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
+                            <small class="text-primary d-block fw-semibold">💰 Günlük</small>
+                            <h5 class="mb-0 text-primary">₺{{car.dailyPrice}}</h5>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                            <small class="text-success d-block fw-semibold">📊 KDV Dahil</small>
+                            <h5 class="mb-0 text-success">{{car.dailyPrice | vatAdded:18 | currency}}</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Findex Information -->
+                <div class="alert alert-warning mb-3 py-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span><strong>Sizin Findex:</strong> {{findex}}</span>
+                        <span><strong>Minimum:</strong> 200</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex flex-wrap gap-2">
+                    <button (click)="addToCart(car)" type="button"
+                            class="btn btn-success flex-grow-1"
+                            *ngIf="findex > 200"
+                            style="min-width: 120px;">
+                        🎯 Kirala
+                    </button>
+
+                    <div class="btn-group flex-grow-1" style="min-width: 120px;">
+                        <button type="button" class="btn btn-info dropdown-toggle"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                            📋 Filtrele
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a (click)="getCarsByBrandId(car.brandId)" class="dropdown-item">
+                                🚙 {{car.brandName}} Araçları
+                            </a></li>
+                            <li><a (click)="getCarsByColorId(car.colorId)"
+                                   routerLink="/cars/colors/{{car.colorId}}"
+                                   class="dropdown-item">
+                                🎨 {{car.colorName}} Araçlar
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Admin Buttons -->
+                <div class="d-flex gap-2 mt-2">
+                    <button routerLink="/cars/update/{{car.id}}"
+                            type="button"
+                            class="btn btn-outline-primary btn-sm flex-grow-1">
+                        ✏️ Güncelle
+                    </button>
+                    <button (click)="setCurrentCar(car)"
+                            routerLink="/cars/cardetails/{{car.id}}"
+                            type="button"
+                            class="btn btn-outline-secondary btn-sm flex-grow-1">
+                        👁️ Detay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Results Message -->
+    <div *ngIf="dataLoaded==true && (cars | filterPipe : filterText).length === 0" class="row">
+        <div class="col-12">
+            <div class="modern-card text-center py-5">
+                <h3 class="text-muted">😕 Araç Bulunamadı</h3>
+                <p class="text-muted">Arama kriterlerinize uygun araç bulunamadı. Lütfen farklı bir arama yapın.</p>
+            </div>
+        </div>
+    </div>
+</div>
